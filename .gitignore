@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+secrets/
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+node_modules/
