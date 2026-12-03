@@ -1,14 +1,349 @@
 <!DOCTYPE html>
+---
+
+#### B. Nuevo `site/index.html` (guárdalo dentro de `AIstuff/site/`)
+
+```html
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Proyecto Universitario</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OncoVet — Detección Temprana de Cáncer en Mascotas</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #e0f2fe;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --low: #15803d;
+      --mid: #b45309;
+      --high: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2rem;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0.75rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      font-size: 1.35rem;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font-size: 0.95rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: var(--primary-dark);
+    }
+
+    button.secondary {
+      background-color: #e2e8f0;
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .checklist label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .result-box {
+      display: none;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      border-left: 5px solid var(--primary);
+      background: #f8fafc;
+      margin-top: 1rem;
+    }
+
+    .result-box h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .badge-low { border-left-color: var(--low); }
+    .badge-mid { border-left-color: var(--mid); }
+    .badge-high { border-left-color: var(--high); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>Proyecto Universitario</h1>
-<p>Versión inicial de la página del proyecto.</p>
-</main>
+
+  <header>
+    <h1>OncoVet: Detección Pronta del Cáncer en Mascotas</h1>
+    <p>Guía preventiva e interactiva para identificar signos tempranos en perros y gatos y actuar a tiempo junto a tu médico veterinario.</p>
+  </header>
+
+  <nav>
+    <a href="#importancia">¿Por qué importa?</a>
+    <a href="#senales">10 Señales de Alerta</a>
+    <a href="#evaluador">Evaluador Interactivo</a>
+    <a href="#prevencion">Chequeo en Casa</a>
+  </nav>
+
+  <main>
+    <section id="importancia">
+      <h2>¿Por qué la detección temprana cambia el pronóstico?</h2>
+      <p>
+        El cáncer es una de las principales causas de enfermedad en perros y gatos adultos o senior, pero muchos tumores son tratables e incluso curables si se detectan en fases iniciales. Observar cambios sutiles en la rutina diaria permite realizar pruebas sencillas (como punción con aguja fina, ecografía o análisis de sangre) antes de que la enfermedad avance.
+      </p>
+    </section>
+
+    <section id="senales">
+      <h2>Señales tempranas que nunca debes pasar por alto</h2>
+      <div class="grid-cards">
+        <div class="card">
+          <h3>1. Bultos o masas nuevas</h3>
+          <p>Nódulos debajo de la piel que crecen rápido, cambian de forma, se sienten duros o persisten más de un mes.</p>
+        </div>
+        <div class="card">
+          <h3>2. Heridas que no cicatrizan</h3>
+          <p>Úlceras, costras o llagas en piel, boca, nariz o almohadillas que sangran o tardan semanas en cerrar.</p>
+        </div>
+        <div class="card">
+          <h3>3. Pérdida de peso sin causa</h3>
+          <p>Adelgazamiento progresivo aunque la mascota siga comiendo su ración habitual.</p>
+        </div>
+        <div class="card">
+          <h3>4. Cambios en apetito o deglución</h3>
+          <p>Dificultad para masticar, salivación excesiva, mal aliento intenso o rechazo repentino al alimento.</p>
+        </div>
+        <div class="card">
+          <h3>5. Sangrado o secreciones</h3>
+          <p>Presencia de sangre en orina, heces, nariz, boca o secreciones anormales en glándulas mamarias.</p>
+        </div>
+        <div class="card">
+          <h3>6. Letargo y cojera persistente</h3>
+          <p>Cansancio inusual, intolerancia al ejercicio o cojera en una extremidad que no mejora con reposo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluador">
+      <h2>Evaluador Interactivo de Señales de Alerta</h2>
+      <p>Selecciona la especie de tu mascota y marca si has observado alguno de estos signos en las últimas semanas:</p>
+
+      <div class="controls">
+        <label for="especie"><strong>Especie:</strong></label>
+        <select id="especie">
+          <option value="perro">Perro</option>
+          <option value="gato">Gato</option>
+        </select>
+      </div>
+
+      <div class="checklist" id="lista-sintomas">
+        <label><input type="checkbox" value="2" /> Bulto o masa nueva que crece o cambia de tamaño</label>
+        <label><input type="checkbox" value="2" /> Herida o úlcera que no cicatriza tras 2-3 semanas</label>
+        <label><input type="checkbox" value="3" /> Sangrado inexplicable (nariz, boca, orina o heces)</label>
+        <label><input type="checkbox" value="2" /> Pérdida de peso notoria sin cambio de dieta</label>
+        <label><input type="checkbox" value="2" /> Dificultad para tragar, masticar o respirar</label>
+        <label><input type="checkbox" value="1" /> Disminución de energía o apatía persistente</label>
+        <label><input type="checkbox" value="1" /> Cojera o inflamación localizada en huesos/articulaciones</label>
+        <label><input type="checkbox" value="1" /> Vómitos, diarrea o cambios digestivos recurrentes</label>
+      </div>
+
+      <div class="controls">
+        <button type="button" onclick="evaluarRiesgo()">Evaluar señales</button>
+        <button type="button" class="secondary" onclick="limpiarFormulario()">Limpiar selección</button>
+      </div>
+
+      <div id="resultado" class="result-box" role="status"></div>
+    </section>
+
+    <section id="prevencion">
+      <h2>Recomendaciones prácticas de chequeo mensual</h2>
+      <ul>
+        <li><strong>Palpación mensual:</strong> Revisa suavemente cuello, axilas, abdomen, ingle y cadena mamaria durante el cepillado.</li>
+        <li><strong>Registro visual:</strong> Toma una foto con una moneda o regla junto a cualquier bulto nuevo para medir si crece.</li>
+        <li><strong>Controles preventivos:</strong> En mascotas mayores de 7 años, agenda chequeos veterinarios cada 6 meses.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Proyecto educativo sobre salud preventiva veterinaria. Esta herramienta es orientativa y no reemplaza una consulta médica veterinaria.
+  </footer>
+
+  <script>
+    function evaluarRiesgo() {
+      const especie = document.getElementById("especie").value;
+      const marcados = document.querySelectorAll('#lista-sintomas input[type="checkbox"]:checked');
+      const caja = document.getElementById("resultado");
+
+      let puntaje = 0;
+      marcados.forEach((item) => {
+        puntaje += Number(item.value);
+      });
+
+      caja.style.display = "block";
+      caja.className = "result-box";
+
+      if (marcados.length === 0) {
+        caja.classList.add("badge-low");
+        caja.innerHTML = `
+          <h3>Sin señales de alarma seleccionadas</h3>
+          <p>Mantén los controles preventivos anuales (o semestrales si tu ${especie} es senior) y realiza una revisión táctil mensual en casa.</p>
+        `;
+        return;
+      }
+
+      if (puntaje >= 4) {
+        caja.classList.add("badge-high");
+        caja.innerHTML = `
+          <h3>Prioridad Alta — Agenda consulta veterinaria pronto</h3>
+          <p>Has marcado ${marcados.length} señal(es) relevantes en tu ${especie}. Es recomendable solicitar evaluación clínica esta semana para realizar examen físico y pruebas diagnósticas tempranas (citología, analítica o imagen).</p>
+        `;
+      } else {
+        caja.classList.add("badge-mid");
+        caja.innerHTML = `
+          <h3>Prioridad Moderada — Observación activa y control</h3>
+          <p>Has marcado ${marcados.length} señal(es) en tu ${especie}. Anota desde cuándo ocurren, mide si hay cambios y programa un chequeo veterinario si persisten más de 7 a 10 días.</p>
+        `;
+      }
+    }
+
+    function limpiarFormulario() {
+      const checkboxes = document.querySelectorAll('#lista-sintomas input[type="checkbox"]');
+      checkboxes.forEach((cb) => (cb.checked = false));
+      const caja = document.getElementById("resultado");
+      caja.style.display = "none";
+      caja.innerHTML = "";
+    }
+  </script>
 </body>
 </html>
